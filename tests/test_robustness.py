@@ -13,7 +13,9 @@ from ragchat.config import Settings
 from ragchat.embeddings import HashingEmbedder
 from ragchat.errors import FileValidationError
 from ragchat.ingestion import load_document
+from ragchat.models import Message
 from ragchat.pipeline import RAGPipeline
+from ragchat.prompts import CITE_REMINDER, build_answer_messages
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -78,6 +80,14 @@ class SaveRobustnessTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(vectorstore.os, "replace", flaky):
             self.pipe(folder).add_file("a.txt", b"hello world")
             self.assertEqual(len(calls), 3)
+
+
+class PromptTests(unittest.TestCase):
+    def test_follow_up_asks_for_citations_beside_the_question(self):
+        history = [Message("user", "leave?"), Message("assistant", "25 days [1].")]
+        messages = build_answer_messages("and sick leave?", "[1] (a.txt)\ntext", history)
+        self.assertNotIn("[1]", messages[-2][1])  # stale numbers are still removed
+        self.assertTrue(messages[-1][1].endswith(CITE_REMINDER))
 
 
 class ScriptTests(unittest.TestCase):

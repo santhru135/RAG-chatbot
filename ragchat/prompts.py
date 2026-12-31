@@ -50,6 +50,12 @@ OVERVIEW_NOTE = (
     "Summarise the main topics they show, cite them, and do not imply you have read anything else."
 )
 
+# Repeated next to the question: history is sent without its markers, and models copy that style.
+CITE_REMINDER = (
+    "Reply in full sentences. End every sentence that states a fact with the number of its supporting "
+    "passage in square brackets, even when the answer is very short."
+)
+
 CONDENSE_SYSTEM = (
     "Rewrite the user's latest message as a single standalone question, using the chat history to "
     "resolve pronouns and references (it, they, that one, the second, ...). Do NOT answer it. If it is "
@@ -101,7 +107,7 @@ def build_answer_messages(
     system = SYSTEM_GENERAL if allow_general else SYSTEM_STRICT
     if overview:
         system += OVERVIEW_NOTE
-    user = f"<context>\n{context}\n</context>\n\nQuestion: {question}"
+    user = f"<context>\n{context}\n</context>\n\nQuestion: {question}\n\n{CITE_REMINDER}"
     return [("system", system), *history_messages(history), ("user", user)]
 
 
