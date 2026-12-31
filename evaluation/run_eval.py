@@ -134,6 +134,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--min-hit5", type=float, help="fail if the default configuration's hit@5 is below this")
     ap.add_argument("--min-gated", type=float, help="fail if fewer unanswerable questions are rejected")
     args = ap.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     try:  # so that --with-llm sees the same .env file as the app
         from dotenv import load_dotenv
 

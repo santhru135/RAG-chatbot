@@ -96,8 +96,9 @@ not picked up, paste the key in the sidebar. Caveat: the platform's memory limit
 | Symptom | Fix |
 |---|---|
 | "Model is not available on NVIDIA NIM" | The model was retired. Set `RAGCHAT_LLM_MODEL` to a current one from build.nvidia.com. |
-| `pip install` finds no matching `torch` | Use Python 3.10, 3.11 or 3.12. |
+| `pip install` finds no matching `torch`, or `ModuleNotFoundError` for `dotenv` / `requests` | Use Python 3.10, 3.11 or 3.12 in a new virtual environment, then `python -m pip install -r requirements.txt` and check that it finishes without an error. |
 | "Firecrawl API key was rejected" / "out of credits" | Check the key and balance at firecrawl.dev. |
+| Import of `sentence_transformers` / `scipy` seems to hang | Run `python scripts/diagnose_env.py` and follow what it reports. |
 | "The embedding model failed" | The first run downloads it; check network access to huggingface.co. |
 | "The NVIDIA API key was rejected" | Key invalid/expired, or no access to the chosen model: check `RAGCHAT_LLM_MODEL`. |
 | Upload fails with 403 on Spaces | Set `STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION=false` (step 1.2). |

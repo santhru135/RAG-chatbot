@@ -17,6 +17,9 @@ import io
 import json
 import logging
 import os
+import tempfile
+import threading
+import time
 from dataclasses import asdict
 from pathlib import Path
 from typing import Protocol
@@ -28,6 +31,19 @@ from .models import Chunk, DocumentInfo
 
 logger = logging.getLogger(__name__)
 _FORMAT = 1
+_SAVE_LOCK = threading.Lock()  # Streamlit sessions share one process
+
+
+def _replace(source: str, target: Path) -> None:
+    """``os.replace`` that tolerates Windows briefly locking the target (antivirus, a reader)."""
+    for attempt in range(6):
+        try:
+            os.replace(source, target)
+            return
+        except PermissionError:
+            if attempt == 5:
+                raise
+            time.sleep(0.05 * 2**attempt)
 
 
 class VectorIndex(Protocol):
@@ -215,6 +231,10 @@ class ChunkStore:
 
     # ------------------------------------------------------------- persistence
     def save(self, folder: Path) -> None:
+        with _SAVE_LOCK:
+            self._save(folder)
+
+    def _save(self, folder: Path) -> None:
         folder.mkdir(parents=True, exist_ok=True)
         index_name, digest = "", ""
         if self._index is not None:
@@ -231,12 +251,19 @@ class ChunkStore:
             "documents": [asdict(d) for d in self._docs.values()],
             "chunks": [asdict(c) for c in self._chunks],
         }
-        temp = folder / "manifest.tmp"
-        temp.write_text(json.dumps(manifest), encoding="utf-8")
-        os.replace(temp, folder / "manifest.json")
+        handle, temp = tempfile.mkstemp(prefix="manifest-", suffix=".tmp", dir=folder)
+        try:
+            with os.fdopen(handle, "w", encoding="utf-8") as stream:
+                json.dump(manifest, stream)
+            _replace(temp, folder / "manifest.json")
+        finally:
+            Path(temp).unlink(missing_ok=True)  # only left behind if the replace failed
         for old in folder.glob("index-*.bin"):
             if old.name != index_name:
-                old.unlink(missing_ok=True)
+                try:
+                    old.unlink(missing_ok=True)
+                except OSError:  # a stale file is harmless; the save itself succeeded
+                    logger.warning("Could not delete an old index file")
 
     def load(self, folder: Path) -> bool:
         """Restore a saved knowledge base. Returns False if there is none or it is unreadable."""

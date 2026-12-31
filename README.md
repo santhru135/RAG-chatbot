@@ -64,7 +64,7 @@ Without an NVIDIA key the app shows the retrieved passages instead of calling a 
 | Web | Firecrawl v2 REST API | Handles rendering and HTML-to-Markdown. |
 | Embeddings | all-MiniLM-L6-v2 (`sentence-transformers`) | Small and fast on CPU; English-focused. |
 | Vector search | FAISS `IndexFlatIP` (NumPy fallback) | Exact search is fast enough at this scale. |
-| Parsing | pypdf, python-docx, pandas | Lightweight. |
+| Parsing | pypdf, python-docx, Python `csv` | Lightweight. |
 | Quality | unittest/pytest, ruff, GitHub Actions | Repeatable offline tests. |
 
 ## 🚀 Quick start (local)
@@ -72,17 +72,27 @@ Without an NVIDIA key the app shows the retrieved passages instead of calling a 
 **Prerequisites:** Python 3.10, 3.11 or 3.12. For written answers, an NVIDIA API key (<https://build.nvidia.com>); for
 website ingestion, a Firecrawl key (<https://firecrawl.dev>).
 
+> **Check your Python version first.** The pinned `torch` has no build for Python 3.13 or newer. pip then rejects the
+> whole file and installs **nothing**, which shows up later as `ModuleNotFoundError: No module named 'dotenv'`.
+
+`requirements.txt` runs the app and `scripts/verify_e2e.py`. `requirements-dev.txt` includes it and adds the test
+tools, so use the dev file (one command, not both) if you want to run tests.
+
 <details open><summary><b>Windows (PowerShell)</b></summary>
 
 ```powershell
 git clone https://github.com/santhru135/RAG-chatbot.git
 cd RAG-chatbot
-python -m venv .venv
+py -0                                   # lists installed Pythons; you need 3.10, 3.11 or 3.12
+py -3.12 -m venv .venv                  # if .venv already exists with another version, delete it first
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-copy .env.example .env          # then edit .env and add your API keys
+python --version                        # must show 3.10 - 3.12
+python -m pip install -r requirements-dev.txt
+copy .env.example .env                  # then edit .env and add your API keys
 streamlit run app.py
 ```
+
+If activation is blocked, run `Set-ExecutionPolicy -Scope Process RemoteSigned` and activate again.
 </details>
 
 <details><summary><b>macOS / Linux</b></summary>
@@ -90,9 +100,9 @@ streamlit run app.py
 ```bash
 git clone https://github.com/santhru135/RAG-chatbot.git
 cd RAG-chatbot
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env            # then edit .env and add your API keys
+python3.12 -m venv .venv && source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+cp .env.example .env                    # then edit .env and add your API keys
 streamlit run app.py
 ```
 </details>
@@ -105,6 +115,17 @@ employees get?"*. The first run downloads the embedding model (≈90 MB).
 
 No API key? The app still runs in **retrieval-only mode** (shows the most relevant cited passages), and visitors can
 paste their own key in the sidebar.
+
+## 🩺 If loading the model hangs or fails
+
+```powershell
+python scripts/diagnose_env.py
+```
+
+It shows which Python is running, whether packages match `requirements.txt`, and imports each library separately with
+a time limit, printing the stack of whatever stalls. If packages are missing, outside the virtual environment or at
+other versions, delete `.venv` and repeat the setup above. A first import on Windows can be slow while antivirus scans
+new files, so let it finish once before interrupting.
 
 ## ▶️ Example usage
 

@@ -1,0 +1,4 @@
+# Optional: the real-browser checks (`python -m tests.browser_check`).
+# After installing, run: playwright install chromium
+-r requirements-dev.txt
+playwright==1.63.0

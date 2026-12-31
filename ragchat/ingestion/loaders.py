@@ -58,12 +58,26 @@ def validate_upload(name: str, data: bytes, max_bytes: int) -> str:
         raise FileValidationError(f"'{name}' does not look like a valid PDF file.")
     if ext == "docx" and not data.startswith(b"PK"):
         raise FileValidationError(f"'{name}' does not look like a valid .docx file.")
-    if ext in ("txt", "md", "csv") and b"\x00" in data[:4096]:
+    if ext in ("txt", "md", "csv") and _looks_binary(data):
         raise FileValidationError(f"'{name}' looks like a binary file, not text.")
     return ext
 
 
+def _looks_binary(data: bytes) -> bool:
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):  # UTF-16 text is full of NUL bytes
+        return False
+    sample = data[:4096]
+    control = sum(b < 32 and b not in (9, 10, 12, 13, 27) for b in sample)
+    return b"\x00" in sample or control > len(sample) * 0.05
+
+
 def _decode(data: bytes) -> str:
+    # UTF-16 with a byte-order mark: what Windows PowerShell 5 and Notepad "Unicode" write
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        try:
+            return data.decode("utf-16")
+        except UnicodeDecodeError:
+            pass
     for enc in _ENCODINGS:
         try:
             return data.decode(enc)
@@ -220,25 +234,31 @@ def _load_text(data: bytes, kind: str) -> tuple[list[Page], list[str]]:
 
 
 # --------------------------------------------------------------------------- CSV
-def _load_csv(data: bytes, name: str, target_chars: int) -> tuple[list[Page], list[str]]:
-    import pandas as pd
+def _read_csv(text: str, name: str) -> tuple[list[str], list[list[str]], int]:
+    """Return ``(columns, rows, irregular_row_count)``. No value is ever dropped or shifted."""
+    csv.field_size_limit(10_000_000)
 
-    text = _decode(data)
+    def reader(delimiter: str):
+        return csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, skipinitialspace=True)
+
     try:
-        frame = pd.read_csv(
-            io.StringIO(text),
-            sep=None,  # sniff delimiter (comma, semicolon, tab)
-            engine="python",
-            dtype=str,
-            keep_default_na=False,
-            on_bad_lines="skip",
-        )
-    except (pd.errors.ParserError, pd.errors.EmptyDataError, ValueError, csv.Error) as exc:
+        # the delimiter that splits the header row into the most fields
+        delimiter = max(",;\t|", key=lambda d: len(next(reader(d), [])))
+        table = [row for row in reader(delimiter) if any(cell.strip() for cell in row)]
+    except csv.Error as exc:
         raise FileValidationError(f"'{name}' could not be parsed as CSV.") from exc
+    if not table:
+        return [], [], 0
+    header, rows = table[0], table[1:]
+    width = max([len(header), *map(len, rows)])
+    columns = [(header[i].strip() if i < len(header) else "") or f"column {i + 1}" for i in range(width)]
+    return columns, rows, sum(len(row) != len(header) for row in rows)
 
-    if frame.empty:
+
+def _load_csv(data: bytes, name: str, target_chars: int) -> tuple[list[Page], list[str]]:
+    columns, rows, irregular = _read_csv(_decode(data), name)
+    if not rows:
         return [], []
-    columns = [str(c).strip() for c in frame.columns]
     pages: list[Page] = []
     group: list[str] = []
     group_len = 0
@@ -251,7 +271,7 @@ def _load_csv(data: bytes, name: str, target_chars: int) -> tuple[list[Page], li
             pages.append(Page(text="\n".join(group), label=label))
         group, group_len = [], 0
 
-    for row_number, values in enumerate(frame.itertuples(index=False, name=None), start=1):
+    for row_number, values in enumerate(rows, start=1):
         line = " | ".join(f"{c}: {str(v).strip()}" for c, v in zip(columns, values) if str(v).strip())
         if not line:
             continue
@@ -270,8 +290,10 @@ def _load_csv(data: bytes, name: str, target_chars: int) -> tuple[list[Page], li
             continue
         group.append(line)
         group_len += len(line) + 1
-    flush(len(frame))
-    return pages, []
+    flush(len(rows))
+    warnings = [f"{irregular} row(s) had a different number of fields than the header. "
+                "All values were kept; check those rows."] if irregular else []
+    return pages, warnings
 
 
 def _split_row(line: str, size: int) -> list[str]:

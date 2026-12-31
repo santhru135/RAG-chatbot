@@ -530,7 +530,8 @@ hr {
     display: none !important;
 }
 
-[data-testid="stToolbar"] {
+/* Hide the menu and Deploy button only: the toolbar also holds the button that reopens the sidebar */
+[data-testid="stToolbarActions"], [data-testid="stAppDeployButton"], [data-testid="stMainMenu"] {
     display: none !important;
 }
 
@@ -611,4 +612,16 @@ hr {
 /* Expanders and chat rows fill their column instead of shrinking to their text */
 [data-testid="stExpander"], [data-testid="stChatMessage"] {
     width: 100%;
+}
+
+/* Streamlit 1.54 adjustments: keep the earlier sidebar width and a single chat-input border */
+@media (min-width: 768px) {
+    [data-testid="stSidebar"][aria-expanded="true"] {
+        min-width: 336px;
+    }
+}
+[data-testid="stChatInput"] > div {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }

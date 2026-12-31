@@ -11,6 +11,7 @@ every check passed and none was skipped.
 from __future__ import annotations
 
 import argparse
+import faulthandler
 import sys
 import tempfile
 import traceback
@@ -24,6 +25,7 @@ from dotenv import load_dotenv  # noqa: E402
 
 from ragchat.config import Settings  # noqa: E402
 from ragchat.embeddings import build_embedder  # noqa: E402
+from ragchat.errors import RagChatError  # noqa: E402
 from ragchat.ingestion import FirecrawlClient  # noqa: E402
 from ragchat.llm import build_llm  # noqa: E402
 from ragchat.models import Message  # noqa: E402
@@ -52,6 +54,8 @@ def main() -> int:
     ap.add_argument("--pages", type=int, default=3)
     args = ap.parse_args()
 
+    for stream in (sys.stdout, sys.stderr):  # redirected Windows output is cp1252 and cannot print everything
+        stream.reconfigure(errors="replace")
     load_dotenv(ROOT / ".env")
     settings = Settings.from_env()
     llm = build_llm(settings, None)
@@ -59,6 +63,15 @@ def main() -> int:
         print("NVIDIA_API_KEY is not set.")
         return 2
     embedder = build_embedder(settings)
+    print("Loading the embedding model. The first run downloads it and can take several minutes...", flush=True)
+    faulthandler.dump_traceback_later(180)  # if it stalls, show exactly where
+    try:
+        embedder.embed_query("warm-up")
+    except RagChatError as exc:
+        print(f"{exc.user_message}\nRun: python scripts/diagnose_env.py")
+        return 2
+    finally:
+        faulthandler.cancel_dump_traceback_later()
     folder = Path(tempfile.mkdtemp()) / "kb"
     pipe = RAGPipeline(settings, embedder, llm, folder)
 

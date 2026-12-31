@@ -1,12 +1,14 @@
-# Python 3.10 - 3.12
-streamlit==1.38.0
+# Python 3.10 - 3.12 only (torch 2.4.1 has no build for 3.13+, and pip then installs nothing)
+streamlit==1.54.0
 sentence-transformers==3.1.1
 transformers==4.45.2
 torch==2.4.1
-faiss-cpu==1.9.0
-requests==2.32.3
-pypdf==4.3.1
-python-docx==1.1.2
-pandas==2.2.3
+# pulled in by sentence-transformers; pinned so a fresh install cannot drift to untested releases
+scikit-learn==1.5.2
+scipy==1.13.1
 numpy>=1.26,<2
-python-dotenv==1.0.1
+faiss-cpu==1.9.0
+requests==2.33.1
+pypdf==7.2.0
+python-docx==1.1.2
+python-dotenv==1.2.2

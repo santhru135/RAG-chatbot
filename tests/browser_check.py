@@ -219,7 +219,7 @@ def run_checks(browser, url, work, shots):
         side.hover()
         page.locator('[data-testid="stSidebarCollapseButton"] button').click()
         expect(side).to_have_attribute("aria-expanded", "false")
-        opener = page.locator('[data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"]')
+        opener = page.locator('[data-testid="stExpandSidebarButton"]')
         expect(opener).to_be_visible()
         opener.click()
         expect(side).to_have_attribute("aria-expanded", "true")
@@ -243,7 +243,7 @@ def run_checks(browser, url, work, shots):
         assert width <= 390, f"page is {width}px wide"
         bar = phone.locator('[data-testid="stSidebar"]')
         if bar.get_attribute("aria-expanded") != "true":
-            phone.locator('[data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"]').click()
+            phone.locator('[data-testid="stExpandSidebarButton"]').click()
         expect(bar).to_have_attribute("aria-expanded", "true")
         phone.close()
 
