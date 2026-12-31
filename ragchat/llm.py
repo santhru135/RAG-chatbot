@@ -63,7 +63,8 @@ class NvidiaLLM:
             "max_tokens": self._max_tokens,
             "stream": stream,
         }
-        if self.model.startswith("google/gemma-4"):
+        # these models reason by default, which can use up max_tokens before any answer text
+        if self.model.startswith(("google/gemma-4", "nvidia/nemotron-3")):
             payload["chat_template_kwargs"] = {"enable_thinking": False}
         response = self._http.post(
             self._url, json=payload, headers={"Authorization": f"Bearer {self._api_key}"},

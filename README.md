@@ -60,7 +60,7 @@ Without an NVIDIA key the app shows the retrieved passages instead of calling a 
 | Layer | Choice | Why |
 |---|---|---|
 | UI | Streamlit | Quick to build and deploy a chat interface in Python. |
-| LLM | Gemma 4 31B on NVIDIA NIM, called over its OpenAI-compatible REST API | Explicit timeouts and status-code errors, no SDK to pin. |
+| LLM | Nemotron 3.5 Lightning on NVIDIA NIM, called over its OpenAI-compatible REST API | Explicit timeouts and status-code errors, no SDK to pin. |
 | Web | Firecrawl v2 REST API | Handles rendering and HTML-to-Markdown. |
 | Embeddings | all-MiniLM-L6-v2 (`sentence-transformers`) | Small and fast on CPU; English-focused. |
 | Vector search | FAISS `IndexFlatIP` (NumPy fallback) | Exact search is fast enough at this scale. |
@@ -159,7 +159,7 @@ All settings are environment variables (see [`.env.example`](.env.example)); def
 |---|---|---|
 | `NVIDIA_API_KEY` | – | Server-side default key (optional). |
 | `FIRECRAWL_API_KEY` | – | Needed for websites (or paste it in the sidebar). |
-| `RAGCHAT_LLM_MODEL` | `google/gemma-4-31b-it` | A chat model on NVIDIA NIM. Models get retired; check the catalog. |
+| `RAGCHAT_LLM_MODEL` | `nvidia/nemotron-3.5-lightning-30b-a3b` | A chat model on NVIDIA NIM. Models get retired; check the catalog. |
 | `RAGCHAT_CRAWL_MAX_PAGES` / `_DEPTH` | `10` / `2` | Upper limits per website. |
 | `RAGCHAT_PERSIST`, `RAGCHAT_DATA_DIR` | `true`, `data` | Saved knowledge bases. Use `false` for a public demo. |
 | `RAGCHAT_EMBEDDER` | `minilm` | `hashing` = offline lexical embedder (tests / demos). |

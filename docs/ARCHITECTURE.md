@@ -88,7 +88,7 @@ sequenceDiagram
 5. A passage passes if cosine similarity ≥ 0.25 or it covers ≥ 60 % of the query's weighted terms.
 6. MMR (λ = 0.7) picks up to 5 passages; the context is capped at 12,000 characters.
 7. In strict mode with no passage, reply "not found" without calling the model.
-8. Stream the answer from `POST /v1/chat/completions` (model `google/gemma-4-31b-it`, reasoning off).
+8. Stream the answer from `POST /v1/chat/completions` (model `nvidia/nemotron-3.5-lightning-30b-a3b`, reasoning off).
 9. Remove invalid citation numbers and images, flag figures absent from the cited passages, set the status badge.
 
 ## Models and storage

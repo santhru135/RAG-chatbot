@@ -55,7 +55,7 @@ class NvidiaLLMTests(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
 
-    def make(self, *plan, model="google/gemma-4-31b-it"):
+    def make(self, *plan, model="nvidia/nemotron-3.5-lightning-30b-a3b"):
         session = FakeSession(*plan)
         return NvidiaLLM(model, "key-123", session=session), session
 

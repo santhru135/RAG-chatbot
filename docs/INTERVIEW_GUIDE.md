@@ -2,7 +2,7 @@
 
 ## The 60-second pitch
 > "I built a Q&A chatbot with Retrieval-Augmented Generation over uploaded files and crawled websites. The system chunks the documents while keeping page numbers, retrieves with **hybrid search** (embeddings
-> plus BM25, fused with RRF), and answers with Gemma through NVIDIA NIM. The focus was **trustworthiness**: every answer
+> plus BM25, fused with RRF), and answers with an open model (Nemotron) through NVIDIA NIM. The focus was **trustworthiness**: every answer
 > carries citations (page, section or URL), the system is designed to refuse when the sources don't contain the answer,
 > and it flags numbers that aren't in the cited passages. I wrote offline tests and an evaluation harness so I could *measure* retrieval changes
 > instead of guessing."

@@ -41,7 +41,7 @@ class HttpIntegrationTests(unittest.TestCase):
         return FirecrawlClient(key, self.base, poll_seconds=0)
 
     def test_crawl_to_cited_answer(self):
-        llm = NvidiaLLM("google/gemma-4-31b-it", "nv-test", base_url=self.base + "/v1")
+        llm = NvidiaLLM("nvidia/nemotron-3.5-lightning-30b-a3b", "nv-test", base_url=self.base + "/v1")
         pipe = make_pipeline(llm)
         info, new = pipe.add_url("shop.example.com", self.client())
         self.assertTrue(new)

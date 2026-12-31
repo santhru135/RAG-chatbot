@@ -48,7 +48,7 @@ def status_badge_html(n_docs: int, llm_connected: bool) -> str:
     else:
         label = f"🟢 Ready · {n_docs} document{'s' if n_docs != 1 else ''}"
         badge = f'<span class="status-badge status-ready">{label}</span>'
-    mode = "Answers by NVIDIA NIM (Gemma)" if llm_connected else "Retrieval-only mode: add an API key for AI answers"
+    mode = "Answers by NVIDIA NIM" if llm_connected else "Retrieval-only mode: add an API key for AI answers"
     return f'<div style="text-align:center;">{badge}</div><div class="mode-line">{esc(mode)}</div>'
 
 

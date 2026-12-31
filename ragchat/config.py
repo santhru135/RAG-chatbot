@@ -63,7 +63,7 @@ class Settings:
 
     # --- models / providers -------------------------------------------------
     nvidia_api_key: str | None = None
-    llm_model: str = "google/gemma-4-31b-it"
+    llm_model: str = "nvidia/nemotron-3.5-lightning-30b-a3b"
     llm_base_url: str = "https://integrate.api.nvidia.com/v1"
     llm_timeout: int = 60  # seconds of silence before an LLM request is abandoned
 
