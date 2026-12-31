@@ -1,0 +1,20 @@
+[project]
+name = "rag-chatbot"
+version = "1.0.0"
+description = "Document Q&A chatbot with hybrid retrieval, conversation memory and cited, grounded answers."
+requires-python = ">=3.10,<3.13"
+readme = "README.md"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["venv", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]  # long lines in prompts / HTML builders are intentional

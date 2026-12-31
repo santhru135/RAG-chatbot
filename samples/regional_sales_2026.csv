@@ -1,0 +1,25 @@
+region,quarter,product,units_sold,revenue_usd
+North America,Q1,Atlas Team,210,249900
+North America,Q1,Atlas Enterprise,34,408000
+North America,Q2,Atlas Team,245,291550
+North America,Q2,Atlas Enterprise,41,492000
+North America,Q3,Atlas Team,260,309400
+North America,Q3,Atlas Enterprise,45,540000
+North America,Q4,Atlas Team,301,358190
+North America,Q4,Atlas Enterprise,52,624000
+EMEA,Q1,Atlas Team,120,142800
+EMEA,Q1,Atlas Enterprise,18,216000
+EMEA,Q2,Atlas Team,134,159460
+EMEA,Q2,Atlas Enterprise,22,264000
+EMEA,Q3,Atlas Team,151,179690
+EMEA,Q3,Atlas Enterprise,25,300000
+EMEA,Q4,Atlas Team,170,202300
+EMEA,Q4,Atlas Enterprise,29,348000
+APAC,Q1,Atlas Team,85,101150
+APAC,Q1,Atlas Enterprise,11,132000
+APAC,Q2,Atlas Team,99,117810
+APAC,Q2,Atlas Enterprise,14,168000
+APAC,Q3,Atlas Team,118,140420
+APAC,Q3,Atlas Enterprise,19,228000
+APAC,Q4,Atlas Team,140,166600
+APAC,Q4,Atlas Enterprise,23,276000

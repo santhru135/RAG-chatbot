@@ -1,0 +1,14 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: rag-chatbot
+    runtime: docker
+    plan: starter            # torch + MiniLM need more than the 512 MB free tier provides
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: NVIDIA_API_KEY
+        sync: false          # you enter the value in the Render dashboard; it is never stored in git
+      - key: FIRECRAWL_API_KEY
+        sync: false          # leave empty on a public demo so visitors use their own
+      - key: RAGCHAT_PERSIST
+        value: "false"       # the disk is ephemeral, and visitors should not share storage

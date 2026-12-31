@@ -1,0 +1,40 @@
+# Secrets - never commit API keys
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Virtual environments (machine-specific; recreate with `pip install -r requirements.txt`)
+venv/
+.venv/
+env/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Local data and vector indexes
+vectorstore/
+chroma_db/
+*.faiss
+*.pkl
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Saved knowledge bases
+data/
+verification_report.md

@@ -1,0 +1,438 @@
+[
+  {
+    "id": "a01",
+    "question": "How many days of paid annual leave do full-time employees get?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "25 days of paid annual leave"
+    ],
+    "answer_keywords": [
+      "25"
+    ]
+  },
+  {
+    "id": "a02",
+    "question": "Can I carry over unused leave to next year?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "5 unused days"
+    ],
+    "answer_keywords": [
+      "5"
+    ]
+  },
+  {
+    "id": "a03",
+    "question": "How long is parental leave for the primary caregiver?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "16 weeks"
+    ],
+    "answer_keywords": [
+      "16"
+    ]
+  },
+  {
+    "id": "a04",
+    "question": "How far in advance must I request leave longer than 3 days?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "2 weeks in advance"
+    ],
+    "answer_keywords": [
+      "2 weeks"
+    ]
+  },
+  {
+    "id": "a05",
+    "question": "How many public holidays does the company observe?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "12 public holidays"
+    ],
+    "answer_keywords": [
+      "12"
+    ]
+  },
+  {
+    "id": "a06",
+    "question": "Do I need a doctor's note for sick leave?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "longer than 2 consecutive days"
+    ],
+    "answer_keywords": [
+      "2"
+    ]
+  },
+  {
+    "id": "a07",
+    "question": "Which days are employees expected in the office?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "Tuesday"
+    ],
+    "answer_keywords": [
+      "Tuesday"
+    ]
+  },
+  {
+    "id": "a08",
+    "question": "What are the core collaboration hours?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "10:00 to 16:00"
+    ],
+    "answer_keywords": [
+      "10:00"
+    ]
+  },
+  {
+    "id": "a09",
+    "question": "How much is the home office stipend?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "500 dollars"
+    ],
+    "answer_keywords": [
+      "500"
+    ]
+  },
+  {
+    "id": "a10",
+    "question": "Can I work from another country, and for how long?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "20 days per year"
+    ],
+    "answer_keywords": [
+      "20"
+    ]
+  },
+  {
+    "id": "a11",
+    "question": "What is the daily meal allowance when travelling?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "60 dollars per day"
+    ],
+    "answer_keywords": [
+      "60"
+    ]
+  },
+  {
+    "id": "a12",
+    "question": "How quickly must I submit an expense report?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "within 30 days"
+    ],
+    "answer_keywords": [
+      "30"
+    ]
+  },
+  {
+    "id": "a13",
+    "question": "Which expenses need director approval?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "above 1,000 dollars"
+    ],
+    "answer_keywords": [
+      "1,000"
+    ]
+  },
+  {
+    "id": "a14",
+    "question": "What is the mileage reimbursement rate?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "0.62 dollars per mile"
+    ],
+    "answer_keywords": [
+      "0.62"
+    ]
+  },
+  {
+    "id": "a15",
+    "question": "How long must passwords be?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "at least 14 characters"
+    ],
+    "answer_keywords": [
+      "14"
+    ]
+  },
+  {
+    "id": "a16",
+    "question": "How fast do I have to report a security incident?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "within 24 hours"
+    ],
+    "answer_keywords": [
+      "24"
+    ]
+  },
+  {
+    "id": "a17",
+    "question": "What share of the health insurance premium does the company pay?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "90 percent"
+    ],
+    "answer_keywords": [
+      "90"
+    ]
+  },
+  {
+    "id": "a18",
+    "question": "What is the yearly learning budget?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "1,500 dollars"
+    ],
+    "answer_keywords": [
+      "1,500"
+    ]
+  },
+  {
+    "id": "a19",
+    "question": "How much does the company match for 401(k) contributions?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "4 percent"
+    ],
+    "answer_keywords": [
+      "4"
+    ]
+  },
+  {
+    "id": "a20",
+    "question": "How many vacation days do I get each year?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "25 days of paid annual leave"
+    ],
+    "answer_keywords": [
+      "25"
+    ]
+  },
+  {
+    "id": "a21",
+    "question": "Am I allowed to plug my own USB stick into a work computer?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "usb"
+    ],
+    "answer_keywords": [
+      "prohibited"
+    ]
+  },
+  {
+    "id": "a22",
+    "question": "How many staff does the company have?",
+    "answerable": true,
+    "doc": "Northwind_Employee_Handbook.pdf",
+    "evidence": [
+      "420 employees"
+    ],
+    "answer_keywords": [
+      "420"
+    ]
+  },
+  {
+    "id": "a23",
+    "question": "How much does the Team plan cost per month?",
+    "answerable": true,
+    "doc": "Atlas_Analytics_FAQ.docx",
+    "evidence": [
+      "Team | $99"
+    ],
+    "answer_keywords": [
+      "99"
+    ]
+  },
+  {
+    "id": "a24",
+    "question": "What is the API rate limit on the Starter plan?",
+    "answerable": true,
+    "doc": "Atlas_Analytics_FAQ.docx",
+    "evidence": [
+      "Starter | $29"
+    ],
+    "answer_keywords": [
+      "60"
+    ]
+  },
+  {
+    "id": "a25",
+    "question": "How long do I have to ask for a refund?",
+    "answerable": true,
+    "doc": "Atlas_Analytics_FAQ.docx",
+    "evidence": [
+      "within 14 days"
+    ],
+    "answer_keywords": [
+      "14"
+    ]
+  },
+  {
+    "id": "a26",
+    "question": "What file formats can I export my data to?",
+    "answerable": true,
+    "doc": "Atlas_Analytics_FAQ.docx",
+    "evidence": [
+      "CSV, JSON or Parquet"
+    ],
+    "answer_keywords": [
+      "Parquet"
+    ]
+  },
+  {
+    "id": "a27",
+    "question": "What uptime does the SLA guarantee?",
+    "answerable": true,
+    "doc": "Atlas_Analytics_FAQ.docx",
+    "evidence": [
+      "99.9 percent"
+    ],
+    "answer_keywords": [
+      "99.9"
+    ]
+  },
+  {
+    "id": "a28",
+    "question": "How long is my data kept after I cancel?",
+    "answerable": true,
+    "doc": "Atlas_Analytics_FAQ.docx",
+    "evidence": [
+      "90 days"
+    ],
+    "answer_keywords": [
+      "90"
+    ]
+  },
+  {
+    "id": "a29",
+    "question": "What was the revenue for Atlas Enterprise in APAC in Q3?",
+    "answerable": true,
+    "doc": "regional_sales_2026.csv",
+    "evidence": [
+      "region: APAC | quarter: Q3 | product: Atlas Enterprise"
+    ],
+    "answer_keywords": [
+      "228000"
+    ]
+  },
+  {
+    "id": "a30",
+    "question": "How many Atlas Team units were sold in EMEA in Q2?",
+    "answerable": true,
+    "doc": "regional_sales_2026.csv",
+    "evidence": [
+      "region: EMEA | quarter: Q2 | product: Atlas Team"
+    ],
+    "answer_keywords": [
+      "134"
+    ]
+  },
+  {
+    "id": "a31",
+    "question": "When will API v1 be removed?",
+    "answerable": true,
+    "doc": "release_notes.md",
+    "evidence": [
+      "2027-03-31"
+    ],
+    "answer_keywords": [
+      "2027-03-31"
+    ]
+  },
+  {
+    "id": "a32",
+    "question": "What was fixed in version 2.2.1?",
+    "answerable": true,
+    "doc": "release_notes.md",
+    "evidence": [
+      "Fixed a bug where CSV exports"
+    ],
+    "answer_keywords": [
+      "encoding"
+    ]
+  },
+  {
+    "id": "a33",
+    "question": "Which export format was added in v2.3.0?",
+    "answerable": true,
+    "doc": "release_notes.md",
+    "evidence": [
+      "Parquet export"
+    ],
+    "answer_keywords": [
+      "Parquet"
+    ]
+  },
+  {
+    "id": "u01",
+    "question": "What is the capital of France?",
+    "answerable": false
+  },
+  {
+    "id": "u02",
+    "question": "Who is the CEO of Northwind Labs?",
+    "answerable": false
+  },
+  {
+    "id": "u03",
+    "question": "What is Northwind Labs' current stock price?",
+    "answerable": false
+  },
+  {
+    "id": "u04",
+    "question": "Does Atlas Analytics integrate with Salesforce?",
+    "answerable": false
+  },
+  {
+    "id": "u05",
+    "question": "What dental coverage does the company provide?",
+    "answerable": false
+  },
+  {
+    "id": "u06",
+    "question": "What is the weather like in Austin today?",
+    "answerable": false
+  },
+  {
+    "id": "u07",
+    "question": "How many employees work in the Berlin office?",
+    "answerable": false
+  },
+  {
+    "id": "u08",
+    "question": "Which programming language is Atlas Analytics written in?",
+    "answerable": false
+  }
+]

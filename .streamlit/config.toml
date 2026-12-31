@@ -1,0 +1,13 @@
+[server]
+headless = true
+maxUploadSize = 20          # MB; keep in sync with RAGCHAT_MAX_UPLOAD_MB
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#58a6ff"
+backgroundColor = "#0d1117"
+secondaryBackgroundColor = "#161b22"
+textColor = "#e6edf3"

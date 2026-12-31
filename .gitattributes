@@ -1,0 +1,2 @@
+# Normalise line endings: store LF in the repo and use LF on checkout everywhere.
+* text=auto eol=lf

@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    # keys and RAGCHAT_* settings come from `.env` next to this file (needs Docker Compose 2.24+)
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - kb-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  kb-data:
